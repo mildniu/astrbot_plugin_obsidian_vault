@@ -4,6 +4,14 @@
 
 它会维护一套 `Markdown` 目录，你可以直接用 `Obsidian` 把这个目录当作 `Vault` 打开。
 
+## 项目来源
+
+这个插件改造自原项目：
+
+- `Obsidian-OpenCode-Knowledge`（原项目地址：`https://github.com/mildniu/Obsidian-OpenCode-Knowledge`）
+
+当前仓库是在原思路基础上，改造成适配 `AstrBot` 的本地知识库插件版本。
+
 ## 当前能力
 
 - `/vault_init`：初始化知识库目录
