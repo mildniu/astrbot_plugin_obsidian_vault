@@ -1,0 +1,8 @@
+name: astrbot_plugin_obsidian_vault
+display_name: Obsidian Vault
+desc: 维护本地 Markdown 知识库目录，供 AstrBot 执行收录、查询和体检，并由 Obsidian 作为 Vault 打开。
+help: 使用 /vault_init 初始化知识库目录，使用 /vault_status 查看当前状态。
+version: 0.1.0
+author: OpenAI
+repo: https://github.com/example/astrbot_plugin_obsidian_vault
+astrbot_version: ">=4.16,<5"

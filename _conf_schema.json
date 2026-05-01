@@ -1,0 +1,34 @@
+{
+  "vault_path": {
+    "type": "string",
+    "description": "知识库根目录路径。这个目录会被 Obsidian 当作 Vault 打开。",
+    "default": "",
+    "hint": "留空时默认使用 AstrBot 的 plugin_data 目录下的 vault 子目录。"
+  },
+  "auto_init_on_load": {
+    "type": "bool",
+    "description": "插件加载时是否自动初始化知识库目录。",
+    "default": true
+  },
+  "allow_command_override_path": {
+    "type": "bool",
+    "description": "是否允许在 /vault_init 命令中临时指定初始化路径。",
+    "default": true
+  },
+  "merge_same_title_notes": {
+    "type": "bool",
+    "description": "同一主题下标题相同时，是否合并到已有 wiki 笔记，而不是新建第二篇。",
+    "default": true
+  },
+  "ocr_languages": {
+    "type": "string",
+    "description": "图片 OCR 使用的语言包，多个语言用加号连接，例如 chi_sim+eng+jpn+kor。",
+    "default": "chi_sim+eng+jpn+kor"
+  },
+  "tesseract_cmd": {
+    "type": "string",
+    "description": "可选。显式指定 tesseract.exe 路径，适合 AstrBot 服务环境 PATH 里找不到 tesseract 时使用。",
+    "default": "",
+    "hint": "例如 C:\\Program Files\\Tesseract-OCR\\tesseract.exe"
+  }
+}
