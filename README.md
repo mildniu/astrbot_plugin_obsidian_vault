@@ -50,6 +50,21 @@ Vault/
 └── assets/
 ```
 
+## 离线安装包
+
+仓库里已经附带一套 `Windows`（微软系统）离线 `OCR` 安装包，目录是：
+
+- `offline_packages/tesseract_bundle`
+
+里面包含这些内容：
+
+- `Tesseract`（OCR 引擎）安装程序
+- `chi_sim`（简体中文）、`eng`（英文）、`jpn`（日文）、`kor`（韩文）语言包
+- `pytesseract`、`Pillow`、`packaging` 的离线 `Python`（编程语言）依赖包
+- `install_tesseract_offline.ps1`（离线安装脚本）
+
+如果目标机器不能联网，可以直接使用这套离线包完成图片 `OCR` 环境安装。
+
 ## 说明
 
 - `raw/` 只保存原始素材
@@ -62,6 +77,7 @@ Vault/
 - 图片目前支持可选 `OCR`：如果环境里装了 `tesseract` 和 `pytesseract`，会先做本地识字，再把结果并入收录内容
 - 默认 OCR 语言：`chi_sim+eng+jpn+kor`，也可以在插件配置里改成别的语言组合
 - 如果 `AstrBot` 服务进程里找不到 `tesseract`，可以在插件配置里填写 `tesseract_cmd`（例如 `C:\Program Files\Tesseract-OCR\tesseract.exe`）
+- 如果需要离线安装 `OCR` 环境，可以直接使用仓库里的 `offline_packages/tesseract_bundle`
 - 同一主题下如果再次生成相同标题，默认会保守合并到已有 wiki，而不是直接新建第二篇
 - 插件目录已经内置原项目的 `skill` 文件，目前主流程已接入 `obsidian-markdown` 和 `defuddle`
 - `收录查询` 仍然优先查本地知识库；本地没命中时，会回退到 `smart-search + opencli`
