@@ -41,7 +41,8 @@
 
 ```text
 Vault/
-├── AI_CONFIG.md
+├── .astrbot/
+│   └── AI_CONFIG.md
 ├── raw/
 ├── wiki/
 │   ├── index.md
@@ -70,6 +71,7 @@ Vault/
 - `raw/` 只保存原始素材
 - `wiki/` 保存整理后的笔记
 - `assets/` 保存图片等资源
+- `.astrbot/AI_CONFIG.md` 保存知识库整理规则，默认放到隐藏目录里，避免在根目录被误改
 - 有模型提供商时，`收录 内容` 会自动生成标题、主题和整理后的 wiki 正文
 - 如果收录的是网页链接，并且环境里有 `defuddle`（网页正文提取工具），会先提取正文再整理
 - 如果消息里带图片、文件、音频或视频，插件会尽量一起落到 `assets/ingest/<日期>/`，并在笔记里补 `Attachments`

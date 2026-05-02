@@ -19,9 +19,10 @@ from .url_utils import extract_first_url
 
 
 class PluginRuntime:
-    REQUIRED_DIRS = ("raw", "wiki", "assets")
+    AI_CONFIG_PATH = ".astrbot/AI_CONFIG.md"
+    REQUIRED_DIRS = ("raw", "wiki", "assets", ".astrbot")
     REQUIRED_FILES = {
-        "AI_CONFIG.md": DEFAULT_AI_CONFIG,
+        AI_CONFIG_PATH: DEFAULT_AI_CONFIG,
         "wiki/index.md": DEFAULT_INDEX,
         "wiki/log.md": DEFAULT_LOG,
         "wiki/使用指南.md": DEFAULT_USAGE,
@@ -76,6 +77,8 @@ class PluginRuntime:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(content, encoding="utf-8")
             report.created_files.append(relative_path)
+
+        self._migrate_legacy_ai_config(vault_root=vault_root, report=report)
 
         return report
 
@@ -326,6 +329,24 @@ class PluginRuntime:
 
     def debug_message_components(self, event) -> str:
         return self.attachment_service.debug_components(event)
+
+    def _migrate_legacy_ai_config(self, vault_root: Path, report: VaultReport) -> None:
+        target_path = vault_root / self.AI_CONFIG_PATH
+        if target_path.exists():
+            return
+
+        legacy_candidates = [
+            vault_root / "AI_CONFIG.md",
+            vault_root / ".astrbot" / "obsidian_config" / "AI_CONFIG.md",
+        ]
+        source_path = next((path for path in legacy_candidates if path.exists() and path != target_path), None)
+        if not source_path:
+            return
+
+        target_path.parent.mkdir(parents=True, exist_ok=True)
+        source_path.replace(target_path)
+        report.created_files = [item for item in report.created_files if item != self.AI_CONFIG_PATH]
+        report.created_files.append(self.AI_CONFIG_PATH)
 
     def _run_defuddle(self, url: str) -> str | None:
         try:
